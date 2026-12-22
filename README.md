@@ -1,9 +1,95 @@
 # A Unified Approach Towards Active Learning and Out-of-Distribution Detection
 
-This is the repository to the paper "A Unified Approach Towards Active Learning and Out-of-Distribution Detection",
-by Sebastian Schmidt, Leonard Schenk, Leo Schwinn, Stephan Günnemann.  
+This is the repository for the paper
+["A Unified Approach Towards Active Learning and Out-of-Distribution Detection"](https://arxiv.org/abs/2405.11337)
+by Sebastian Schmidt, Leonard Schenk, Leo Schwinn and Stephan Günnemann.
 
-We are currently migrating the Code to the latest OpenOOD version and releasing the Code on the new Codebase.
+It contains the out-of-distribution detection part of the paper, the two
+post-hoc detectors **SISOM** and **SISOM-E**, implemented on the current
+version of [OpenOOD](https://github.com/Jingkang50/OpenOOD) (v1.5).
+The rest of this repository is OpenOOD; its original README follows below.
+
+## Methods
+
+Both methods describe a sample by its gradient-weighted neuron states in
+several layers of the network and compare it with a representative subset of
+the training set.
+
+- **SISOM** scores a sample by a distance ratio: the distance to a same-class
+  training sample, divided by the distance of that training sample to the
+  nearest training sample of another class.
+- **SISOM-E** uses the nearest same-class training sample and blends the
+  distance ratio with the energy score.
+
+| File | Content |
+|---|---|
+| `openood/postprocessors/sisom_postprocessor.py` | the postprocessor for both methods |
+| `openood/postprocessors/sisom/` | neuron states, distance ratio, subset selection |
+| `configs/postprocessors/sisom.yml` | SISOM hyperparameters per dataset |
+| `configs/postprocessors/sisom_e.yml` | SISOM-E hyperparameters per dataset |
+| `scripts/ood/sisom/`, `scripts/ood/sisom_e/` | evaluation scripts |
+
+Hyperparameters are provided for CIFAR-10, CIFAR-100 (ResNet-18) and
+ImageNet-1K (torchvision ResNet-50, v1 weights). Other ID datasets raise an
+error.
+
+## Usage
+
+Set up OpenOOD, its data and the checkpoints as described in the
+[OpenOOD README](#get-started) below. Then run:
+
+```sh
+# CIFAR-10 and CIFAR-100, three checkpoints each
+sh scripts/ood/sisom/cifar10_test_ood_sisom.sh
+sh scripts/ood/sisom_e/cifar100_test_ood_sisom_e.sh
+
+# ImageNet-1K
+sh scripts/ood/sisom/imagenet_test_ood_sisom.sh
+sh scripts/ood/sisom_e/imagenet_test_ood_sisom_e.sh
+```
+
+or call the evaluation scripts directly:
+
+```sh
+python scripts/eval_ood.py --id-data cifar10 \
+    --root ./results/cifar10_resnet18_32x32_base_e100_lr0.1_default \
+    --postprocessor sisom_e --save-score --save-csv
+
+python scripts/eval_ood_imagenet.py --tvs-pretrained --arch resnet50 \
+    --postprocessor sisom --save-score --save-csv
+```
+
+If the data is not in `./data`, pass `--data-root /path/to/data` to either
+script. `eval_ood_imagenet.py` also takes `--root` for the output directory.
+
+The methods need gradients with respect to intermediate activations.
+ImageNet-1K with ResNet-50 needs a GPU with more than 16 GB at the default
+batch size of 200; use `--batch-size 128` for 16 GB. Setup takes about
+7 minutes per CIFAR checkpoint and about one hour for ImageNet-1K.
+
+## Results
+
+Near-OOD / far-OOD AUROC on the OpenOOD v1.5 benchmarks with the code in this
+repository (CIFAR: mean and standard deviation over the three checkpoints).
+
+| Method | CIFAR-10 | CIFAR-100 | ImageNet-1K |
+|---|---|---|---|
+| SISOM | 91.37 ± 0.52 / 94.51 ± 0.15 | 79.74 ± 0.12 / 78.64 ± 0.53 | 77.41 / 88.00 |
+| SISOM-E | 91.65 ± 0.25 / 94.79 ± 0.16 | 81.07 ± 0.14 / 80.15 ± 0.66 | 77.78 / 90.41 |
+
+The paper's experiments were run on an older OpenOOD version, so the numbers
+differ slightly from the paper.
+
+## Citation
+
+```bibtex
+@article{schmidt2024unified,
+  title={A Unified Approach Towards Active Learning and Out-of-Distribution Detection},
+  author={Schmidt, Sebastian and Schenk, Leonard and Schwinn, Leo and G{\"u}nnemann, Stephan},
+  journal={arXiv preprint arXiv:2405.11337},
+  year={2024}
+}
+```
 
 # OpenOOD: Benchmarking Generalized OOD Detection
 
