@@ -2,7 +2,8 @@
 
 This is the repository for the paper
 ["A Unified Approach Towards Active Learning and Out-of-Distribution Detection"](https://arxiv.org/abs/2405.11337)
-by Sebastian Schmidt, Leonard Schenk, Leo Schwinn and Stephan Günnemann.
+by Sebastian Schmidt, Leonard Schenk, Leo Schwinn and Stephan Günnemann,
+published in Transactions on Machine Learning Research (TMLR), 2025.
 
 It contains the out-of-distribution detection part of the paper, the two
 post-hoc detectors **SISOM** and **SISOM-E**, implemented on the current
@@ -83,11 +84,11 @@ differ slightly from the paper.
 ## Citation
 
 ```bibtex
-@article{schmidt2024unified,
+@article{schmidt2025unified,
   title={A Unified Approach Towards Active Learning and Out-of-Distribution Detection},
   author={Schmidt, Sebastian and Schenk, Leonard and Schwinn, Leo and G{\"u}nnemann, Stephan},
-  journal={arXiv preprint arXiv:2405.11337},
-  year={2024}
+  journal={Transactions on Machine Learning Research},
+  year={2025}
 }
 ```
 
@@ -347,8 +348,8 @@ distance: f4d5b3 -->
 > - [x] [![adascale-l](https://img.shields.io/badge/arXiv'25-AdaScale\_L-fdd7e6?style=for-the-badge)](https://github.com/sudarshanregmi/adascale) &nbsp;&nbsp; ![postprocess]
 > - [x] [![ascood](https://img.shields.io/badge/arXiv'25-iODIN-fdd7e6?style=for-the-badge)](https://github.com/sudarshanregmi/ASCOOD) &nbsp;&nbsp; ![postprocess]
 > - [x] [![nci](https://img.shields.io/badge/CVPR'25-NCI-fdd7e6?style=for-the-badge)](https://arxiv.org/pdf/2311.01479) &nbsp;&nbsp; ![postprocess]
-> - [x] [![sisom](https://img.shields.io/badge/arXiv'24-SISOM-f4d5b3?style=for-the-badge)](https://arxiv.org/abs/2405.11337) &nbsp;&nbsp; ![postprocess]
-> - [x] [![sisom-e](https://img.shields.io/badge/arXiv'24-SISOM&#8211;E-f4d5b3?style=for-the-badge)](https://arxiv.org/abs/2405.11337) &nbsp;&nbsp; ![postprocess]
+> - [x] [![sisom](https://img.shields.io/badge/TMLR'25-SISOM-f4d5b3?style=for-the-badge)](https://arxiv.org/abs/2405.11337) &nbsp;&nbsp; ![postprocess]
+> - [x] [![sisom-e](https://img.shields.io/badge/TMLR'25-SISOM&#8211;E-f4d5b3?style=for-the-badge)](https://arxiv.org/abs/2405.11337) &nbsp;&nbsp; ![postprocess]
 
 > Training Methods (14):
 > - [x] [![confbranch](https://img.shields.io/badge/arXiv'18-ConfBranch-fdd7e6?style=for-the-badge)](https://github.com/uoguelph-mlrg/confidence_estimation) &nbsp;&nbsp; ![preprocess] &nbsp; ![training]
