@@ -260,6 +260,7 @@ class SisomPostprocessor(BasePostprocessor):
         self.num_classes = num_classes_dict[dataset]
 
     def setup(self, net: nn.Module, id_loader_dict, ood_loader_dict):
+        net.eval()
         # the given loader may be shuffled, so the training set is always
         # read in its original order
         train_loader = id_loader_dict['train']
