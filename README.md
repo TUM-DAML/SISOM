@@ -1,9 +1,105 @@
 # A Unified Approach Towards Active Learning and Out-of-Distribution Detection
 
-This is the repository to the paper "A Unified Approach Towards Active Learning and Out-of-Distribution Detection",
-by Sebastian Schmidt, Leonard Schenk, Leo Schwinn, Stephan Günnemann.  
+This is the repository for the paper
+["A Unified Approach Towards Active Learning and Out-of-Distribution Detection"](https://openreview.net/forum?id=HL75La10FN)
+by Sebastian Schmidt, Leonard Schenk, Leo Schwinn and Stephan Günnemann,
+published in Transactions on Machine Learning Research (TMLR), 2025.
 
-We are currently migrating the Code to the latest OpenOOD version and releasing the Code on the new Codebase.
+It contains the out-of-distribution detection part of the paper, the two
+post-hoc detectors **SISOM** and **SISOM-E**, implemented on the current
+version of [OpenOOD](https://github.com/Jingkang50/OpenOOD) (v1.5).
+The rest of this repository is OpenOOD; its original README follows below.
+
+## Methods
+
+Both methods describe a sample by its gradient-weighted neuron states in
+several layers of the network and compare it with a representative subset of
+the training set.
+
+- **SISOM** scores a sample by a distance ratio: the distance to a same-class
+  training sample, divided by the distance of that training sample to the
+  nearest training sample of another class.
+- **SISOM-E** blends this distance ratio with the energy score.
+
+| File | Content |
+|---|---|
+| `openood/postprocessors/sisom_postprocessor.py` | the postprocessor for both methods (neuron states, distance ratio, subset selection) |
+| `configs/postprocessors/sisom.yml` | SISOM hyperparameters per dataset |
+| `configs/postprocessors/sisom_e.yml` | SISOM-E hyperparameters per dataset |
+| `scripts/ood/sisom/`, `scripts/ood/sisom_e/` | evaluation scripts |
+
+Hyperparameters are provided for CIFAR-10, CIFAR-100 (ResNet-18) and
+ImageNet-1K (torchvision ResNet-50, v1 weights). Other ID datasets raise an
+error.
+
+## Usage
+
+Set up OpenOOD, its data and the checkpoints as described in the
+[OpenOOD README](#get-started) below. Then run:
+
+```sh
+# CIFAR-10 and CIFAR-100, three checkpoints each
+sh scripts/ood/sisom/cifar10_test_ood_sisom.sh
+sh scripts/ood/sisom_e/cifar100_test_ood_sisom_e.sh
+
+# ImageNet-1K
+sh scripts/ood/sisom/imagenet_test_ood_sisom.sh
+sh scripts/ood/sisom_e/imagenet_test_ood_sisom_e.sh
+```
+
+or call the evaluation scripts directly:
+
+```sh
+python scripts/eval_ood.py --id-data cifar10 \
+    --root ./results/cifar10_resnet18_32x32_base_e100_lr0.1_default \
+    --postprocessor sisom_e --save-score --save-csv
+
+python scripts/eval_ood_imagenet.py --tvs-pretrained --arch resnet50 \
+    --postprocessor sisom --save-score --save-csv
+```
+
+If the data is not in `./data`, pass `--data-root /path/to/data` to either
+script. `eval_ood_imagenet.py` also takes `--root` for the output directory.
+
+The methods need gradients with respect to intermediate activations.
+ImageNet-1K with ResNet-50 needs a GPU with more than 16 GB at the default
+batch size of 200; use `--batch-size 128` for 16 GB. Setup takes about
+7 minutes per CIFAR checkpoint and about one hour for ImageNet-1K.
+
+## Results
+
+Near-OOD / far-OOD AUROC on the OpenOOD v1.5 benchmarks. "This repository"
+is the released code with the configs in `configs/postprocessors/`
+(CIFAR: mean and standard deviation over the three OpenOOD checkpoints).
+
+| Benchmark | Method | Paper | This repository |
+|---|---|---|---|
+| CIFAR-10 | SISOM | 91.40 / 94.50 | 91.41 ± 0.47 / 94.85 ± 0.10 |
+| CIFAR-10 | SISOM-E | 91.76 / 94.74 | 91.76 ± 0.34 / 95.13 ± 0.26 |
+| CIFAR-100 | SISOM | 79.42 / 77.91 | 79.74 ± 0.12 / 78.64 ± 0.53 |
+| CIFAR-100 | SISOM-E | 81.10 / 80.16 | 81.15 ± 0.11 / 80.17 ± 0.64 |
+| ImageNet-1K | SISOM | 77.33 / 88.01 | 77.41 / 88.00 |
+| ImageNet-1K | SISOM-E | 78.59 / 89.04 | 78.79 / 89.45 |
+
+The experiments for the paper were run on an earlier version of OpenOOD.
+For the code release, the methods were ported to the current OpenOOD version,
+which was updated between the submission and this release. During the port
+we slightly re-tuned the hyperparameters (size and radius of the stored
+subset, sigmoid steepness, energy weight and reference sample) for the new
+version. The numbers therefore differ slightly from the paper (by at most
+0.75 points).
+
+## Citation
+
+```bibtex
+@article{schmidt2025unified,
+  title={A Unified Approach Towards Active Learning and Out-of-Distribution Detection},
+  author={Schmidt, Sebastian and Schenk, Leonard and Schwinn, Leo and G{\"u}nnemann, Stephan},
+  journal={Transactions on Machine Learning Research},
+  year={2025},
+  url={https://openreview.net/forum?id=HL75La10FN}
+}
+```
 
 # OpenOOD: Benchmarking Generalized OOD Detection
 
