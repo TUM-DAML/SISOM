@@ -223,7 +223,7 @@ class DSC:
 
 
 class SisomPostprocessor(BasePostprocessor):
-    """SISOM and SISOM-E.
+    """SISOM and SISOMe.
 
     Scores a sample by the ratio between its distance to a same-class
     training sample and the distance of that training sample to the closest

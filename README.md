@@ -6,7 +6,7 @@ by Sebastian Schmidt, Leonard Schenk, Leo Schwinn and Stephan Günnemann,
 published in Transactions on Machine Learning Research (TMLR), 2025.
 
 It contains the out-of-distribution detection part of the paper, the two
-post-hoc detectors **SISOM** and **SISOM-E**, implemented on the current
+post-hoc detectors **SISOM** and **SISOMe**, implemented on the current
 version of [OpenOOD](https://github.com/Jingkang50/OpenOOD) (v1.5).
 The rest of this repository is OpenOOD; its original README follows below.
 
@@ -19,13 +19,13 @@ the training set.
 - **SISOM** scores a sample by a distance ratio: the distance to a same-class
   training sample, divided by the distance of that training sample to the
   nearest training sample of another class.
-- **SISOM-E** blends this distance ratio with the energy score.
+- **SISOMe** blends this distance ratio with the energy score.
 
 | File | Content |
 |---|---|
 | `openood/postprocessors/sisom_postprocessor.py` | the postprocessor for both methods (neuron states, distance ratio, subset selection) |
 | `configs/postprocessors/sisom.yml` | SISOM hyperparameters per dataset |
-| `configs/postprocessors/sisom_e.yml` | SISOM-E hyperparameters per dataset |
+| `configs/postprocessors/sisom_e.yml` | SISOMe hyperparameters per dataset |
 | `scripts/ood/sisom/`, `scripts/ood/sisom_e/` | evaluation scripts |
 
 Hyperparameters are provided for CIFAR-10, CIFAR-100 (ResNet-18) and
@@ -75,11 +75,11 @@ is the released code with the configs in `configs/postprocessors/`
 | Benchmark | Method | Paper | This repository |
 |---|---|---|---|
 | CIFAR-10 | SISOM | 91.40 / 94.50 | 91.41 ± 0.47 / 94.85 ± 0.10 |
-| CIFAR-10 | SISOM-E | 91.76 / 94.74 | 91.76 ± 0.34 / 95.13 ± 0.26 |
+| CIFAR-10 | SISOMe | 91.76 / 94.74 | 91.76 ± 0.34 / 95.13 ± 0.26 |
 | CIFAR-100 | SISOM | 79.42 / 77.91 | 79.74 ± 0.12 / 78.64 ± 0.53 |
-| CIFAR-100 | SISOM-E | 81.10 / 80.16 | 81.15 ± 0.11 / 80.17 ± 0.64 |
+| CIFAR-100 | SISOMe | 81.10 / 80.16 | 81.15 ± 0.11 / 80.17 ± 0.64 |
 | ImageNet-1K | SISOM | 77.33 / 88.01 | 77.41 / 88.00 |
-| ImageNet-1K | SISOM-E | 78.59 / 89.04 | 78.79 / 89.45 |
+| ImageNet-1K | SISOMe | 78.59 / 89.04 | 78.79 / 89.45 |
 
 The experiments for the paper were run on an earlier version of OpenOOD.
 For the code release, the methods were ported to the current OpenOOD version,
@@ -358,7 +358,7 @@ distance: f4d5b3 -->
 > - [x] [![ascood](https://img.shields.io/badge/arXiv'25-iODIN-fdd7e6?style=for-the-badge)](https://github.com/sudarshanregmi/ASCOOD) &nbsp;&nbsp; ![postprocess]
 > - [x] [![nci](https://img.shields.io/badge/CVPR'25-NCI-fdd7e6?style=for-the-badge)](https://arxiv.org/pdf/2311.01479) &nbsp;&nbsp; ![postprocess]
 > - [x] [![sisom](https://img.shields.io/badge/TMLR'25-SISOM-f4d5b3?style=for-the-badge)](https://openreview.net/forum?id=HL75La10FN) &nbsp;&nbsp; ![postprocess]
-> - [x] [![sisom-e](https://img.shields.io/badge/TMLR'25-SISOM&#8211;E-f4d5b3?style=for-the-badge)](https://openreview.net/forum?id=HL75La10FN) &nbsp;&nbsp; ![postprocess]
+> - [x] [![sisom-e](https://img.shields.io/badge/TMLR'25-SISOMe-f4d5b3?style=for-the-badge)](https://openreview.net/forum?id=HL75La10FN) &nbsp;&nbsp; ![postprocess]
 
 > Training Methods (14):
 > - [x] [![confbranch](https://img.shields.io/badge/arXiv'18-ConfBranch-fdd7e6?style=for-the-badge)](https://github.com/uoguelph-mlrg/confidence_estimation) &nbsp;&nbsp; ![preprocess] &nbsp; ![training]
